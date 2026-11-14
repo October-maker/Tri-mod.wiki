@@ -9,7 +9,13 @@
 
 **内容**
 - [内容索引](Content-Index)
-- [物品与材料](Items-and-Materials)
+- **物品**
+  - [建材](Items-Building-Materials)
+  - [矿物与原料](Items-Raw-Minerals)
+  - [中间产物](Items-Intermediates)
+  - [金属与合金](Items-Metals-and-Alloys)
+  - [弹药与爆炸物](Items-Ammo-and-Explosives)
+  - [桶装液体](Items-Barrels)
 - [液体](Liquids)
 - [化工与冶金](Chemical-and-Metallurgy)
 - [石油化工](Petrochemicals)

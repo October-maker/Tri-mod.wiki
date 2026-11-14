@@ -2,11 +2,16 @@
 
 本页是全部模组内容的分类入口。所有名称以中文 bundle 为准，括号内为内部内容名。
 
-## 物品
+## 物品（46）
 
-| 分组 | 页面 |
-|---|---|
-| 矿石、中间产物、金属与合金、弹药、桶装液体 | [物品与材料](Items-and-Materials) |
+| 分组 | 数量 | 页面 |
+|---|---|---|
+| 建材 | 13 + 1  | [建材](Items-Building-Materials) |
+| 矿物与原料 | 9 | [矿物与原料](Items-Raw-Minerals) |
+| 中间产物 | 12 | [中间产物](Items-Intermediates) |
+| 金属与合金 | 14 | [金属与合金](Items-Metals-and-Alloys) |
+| 弹药与爆炸物 | 9 | [弹药与爆炸物](Items-Ammo-and-Explosives) |
+| 桶装液体 | 2 | [桶装液体](Items-Barrels) |
 
 ## 液体（29）
 
