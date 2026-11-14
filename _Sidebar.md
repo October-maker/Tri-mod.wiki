@@ -1,7 +1,6 @@
 **[三角模组 Wiki](Home)**
 
 **入门**
-- [模组概述](Overview)
 - [安装与常见问题](Installation-and-FAQ)
 
 **战役**
