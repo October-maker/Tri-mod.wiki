@@ -15,26 +15,27 @@
 
 ## 液体（29）
 
-| 分组 | 页面 |
-|---|---|
-| 基础化工液体 15 种 + 石油馏分 14 种 | [液体](Liquids) |
+| 分组 | 数量 | 页面 |
+|---|---|---|
+| 基础化工液体 | 15 | [基础化工液体](Liquids-Chemical) |
+| 石油馏分 | 14 | [石油馏分](Liquids-Petroleum) |
 
 ## 方块（83 个 JSON + 若干 Java）
 
-| 分组 | 数量 | 页面 |
-|---|---|---|
+| 分组              | 数量 | 页面 |
+|-----------------|---|---|
 | 化工 / 冶金 / 硅 / 氮 | 36 个 JSON 方块 | [化工与冶金](Chemical-and-Metallurgy) |
-| 石油炼制与石化 | 13 个 Java 方块 | [石油化工](Petrochemicals) |
-| 弹药加工与液体装罐（JSON/Java 混编） | 3 + 锅炉 | [特殊机制](Special-Mechanics) |
-| 炮塔 | 4 种（2 JSON + 2 Java） | [弹药与炮塔](Ammo-and-Turrets) |
-| 电力 | 4 | [发电物流与防御](Power-Logistics-and-Defense) |
-| 物流与热量 | 9 | [发电物流与防御](Power-Logistics-and-Defense) |
-| 液体管道 | 4 | [发电物流与防御](Power-Logistics-and-Defense) |
-| 钻头、墙体、辅助、航天 | 9 | [发电物流与防御](Power-Logistics-and-Defense) |
-| 地形与矿脉 | 13 | 见下方「地形与装饰」 |
-| 树木 | 4 | 见下方「地形与装饰」 |
-| 核心 | 1 | [战役与科技树](Campaign-and-Tech-Tree) |
-| 单位构筑 | 1 | [单位](Units) |
+| 石油炼制与石化         | 13 个 Java 方块 | [石油化工](Petrochemicals) |
+| 弹药加工与液体装罐（MRF们） | 3 + 锅炉 | [弹药加工与液体装罐](Blocks-Ammo-and-Filling) |
+| 炮塔              | 4 种（2 JSON + 2 Java） | [弹药与炮塔](Ammo-and-Turrets) |
+| 电力              | 4 | [电力](Blocks-Power) |
+| 物流与热量           | 9 | [物流与热量](Blocks-Logistics-and-Heat) |
+| 液体管道            | 4 | [液体管道](Blocks-Liquid-Pipes) |
+| 钻头、墙体、辅助、航天     | 9 | [钻头、墙体与辅助建筑](Blocks-Mining-Walls-and-Aux) |
+| 地形与矿脉           | 13 | [地形与装饰](Terrain-and-Decor) |
+| 树木              | 4 | [地形与装饰](Terrain-and-Decor) |
+| 核心              | 1 | [核心](Blocks-Core) |
+| 单位构筑            | 1 | [单位](Units) |
 
 ## 单位
 
@@ -42,7 +43,7 @@
 |---|---|
 | 哨兵（`coreUnit`） | 哨塔核心的核心机，可建造、以修复光束维修建筑 |
 | 205TGW | 炮射导弹（由「炮射导弹」弹药生成） |
-| alpha / beta / gamma | 原版单位加强（运行时改写数值） |
+| alpha / beta / gamma | 原版单位加强 |
 
 详见 [单位](Units)。
 
@@ -50,19 +51,19 @@
 
 | 状态 | 内部名 | 说明 |
 |---|---|---|
-| 铝热 | `thermiteReaction` | 由铝热剂弹药施加 |
-| 电磁麻痹 | `EMIncapacitation` | 由电磁脉冲弹施加 |
-| 酸蚀 | `corrosion` | 通用减益标记，具体数值由施加它的液体弹药决定 |
-| 强酸溶解 | `AcidAttack` | 伤害随持续时间增长的酸蚀，降低移速与生命上限 |
+| 铝热 | `thermiteReaction` | 由铝热剂弹药施加，伤害 6/帧并降低移速与血上限 |
+| 电磁麻痹 | `EMIncapacitation` | 由电磁脉冲弹施加，移速 0.1×、装填 0.25× |
+| 酸蚀 | `corrosion` | 伤害 4.5/帧；持续时间由施加它的液体弹药决定 |
+| 强酸溶解 | `AcidAttack` | 伤害随持续时间从 3.2 涨到 24/帧，并降低移速与生命上限 |
 
-详见 [特殊机制](Special-Mechanics)。
+详见 [状态效果](Status-Effects)。
 
 ## 地形与装饰
 
-| 类型 | 内容 |
-|---|---|
-| 矿脉 / 地表 | 白沙、铂矿、赤铁矿、钒矿、富盐滩地、花岗岩、硫磺结晶、铝土矿脉、石英、盐、铬铁矿、铜钴矿、镍矿 |
-| 树木 | 乔木、灌木、高大乔木、宽大灌木 |
+| 类型 | 数量 | 页面 |
+|---|---|---|
+| 矿脉 / 地表 | 13 | [地形与装饰](Terrain-and-Decor) |
+| 树木 | 4 | [地形与装饰](Terrain-and-Decor) |
 
 ## 战役区块（7）
 

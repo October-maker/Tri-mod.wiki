@@ -1,6 +1,6 @@
 # 石油化工
 
-石油线由 `TriOilFactory`（Java）实现，共 **13 个方块**，其中 10 座塔/装置是多配方工厂（`MultiRecipeFactory`）：一台设备内含多条配方，可以自动匹配输入，也可以手动锁定某一条。
+石油线由 `TriOilFactory`（Java）实现，共 **13 个方块**，其中 10 座塔/装置是多配方工厂（`MultiRecipeFactory`）：一台设备内含多条配方，可以自动匹配输入，也可以手动锁定某一条，详情请见[特殊机制](Special-Mechanics)
 
 ## 前处理与催化剂
 
@@ -65,4 +65,4 @@
 | 乙烯 | 管式反应器（制聚乙烯） |
 | 石脑油 / VGO | 加氢裂化、催化重整的原料 |
 
-发电细节见 [发电物流与防御](Power-Logistics-and-Defense)，液体清单见 [液体](Liquids)。
+发电细节见 [电力](Blocks-Power)，液体清单见 [石油馏分](Liquids-Petroleum)。

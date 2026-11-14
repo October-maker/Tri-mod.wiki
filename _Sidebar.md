@@ -16,11 +16,21 @@
   - [金属与合金](Items-Metals-and-Alloys)
   - [弹药与爆炸物](Items-Ammo-and-Explosives)
   - [桶装液体](Items-Barrels)
-- [液体](Liquids)
+- **液体**
+  - [基础化工液体](Liquids-Chemical)
+  - [石油馏分](Liquids-Petroleum)
 - [化工与冶金](Chemical-and-Metallurgy)
 - [石油化工](Petrochemicals)
 - [弹药与炮塔](Ammo-and-Turrets)
-- [发电物流与防御](Power-Logistics-and-Defense)
+- **其他方块**
+  - [核心](Blocks-Core)
+  - [弹药加工与液体装罐](Blocks-Ammo-and-Filling)
+  - [电力](Blocks-Power)
+  - [物流与热量](Blocks-Logistics-and-Heat)
+  - [液体管道](Blocks-Liquid-Pipes)
+  - [钻头、墙体与辅助建筑](Blocks-Mining-Walls-and-Aux)
+- [地形与装饰](Terrain-and-Decor)
+- [状态效果](Status-Effects)
 - [单位](Units)
 
 **系统**
