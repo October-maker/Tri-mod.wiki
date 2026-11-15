@@ -28,7 +28,6 @@
 | 战斗相关    | [弹药与炮塔](Ammo-and-Turrets)        |
 | 模组独特机制  | [特殊机制](Special-Mechanics)        |
 | Tmail   | [Tmail邮件系统](Tmail-Mail-System)   |
-| 开发者引入   | [开发与构建](Development-and-Build)   |
 
 # 模组概述
 
