@@ -30,6 +30,7 @@
   - [液体管道](Blocks-Liquid-Pipes)
   - [钻头、墙体与辅助建筑](Blocks-Mining-Walls-and-Aux)
 - [地形与装饰](Terrain-and-Decor)
+- [天气](Weather)
 - [状态效果](Status-Effects)
 - [单位](Units)
 

@@ -13,8 +13,20 @@
 | 研究解锁 | 配方可声明 `requiresResearch`，会在科技树上生成隐藏的研究节点 |
 | 状态保存 | 当前配方编号随存档、蓝图序列化（`configured` 配置同步） |
 | 逻辑控制 | 逻辑处理器可读取/写入配方；处于「超控」状态时忽略逻辑处理器的控制 |
+| 热量与跳闸 | 配方可声明 `heatEnabled` / `heatRequirement` / `recipeMaxEfficiency` / `efficiencyCurvePower`；`stopUndervoltage` 欠压跳闸、`stopLowTemperature` 低温跳闸 |
 
 配方表在内容详情页会显示热量：启用了 heat 的配方，左侧列热量消耗、右侧列热量产出。
+
+### 配方表与热量
+
+- 一个 `Recipe` 可同时声明物品与液体输入/输出；`craftTime` 单位是 tick（60 tick = 1 秒），`powerUse` 是**每 tick** 耗电，面板按 `powerUse × 60` 显示每秒值。
+- 高热配方在 `heatEnabled = true` 时读取 `heatRequirement`：热量不足会降效或跳闸；`recipeMaxEfficiency` 是超供热的效率上限，`efficiencyCurvePower` 调整效率曲线的陡峭程度。
+- `stopUndervoltage = true`：电力不足直接停机（石油线 10 台与锅炉的燃料配方均如此）。
+- `stopLowTemperature = true`：低温直接停机；设为 false 时允许“低热低速”继续生产。
+
+### 生产进度条
+
+面板在 AUTO 按钮上方有一条生产进度条：直接读取当前配方的 `progress`（0..1），用 `LoopingBar` 关闭原版 Bar 的数值平滑，保证与生产逐帧一致；文字显示当前配方的生产时长，切换配方时自动更新。
 
 ### 逻辑控制
 
@@ -36,6 +48,30 @@
 
 如需重新接入控制可按下“处于超控状态”按钮接入控制
 
+## 全模组的 17 台 MRF
+
+| 分组 | 工厂 | 尺寸 | 配方数 | 详情页 |
+|---|---|---|---|---|
+| 化工 | 碱电解池 `alkalineElectrolyzer` | 4×4 | 2 | [化工与冶金](Chemical-and-Metallurgy#碱电解池-alkalineelectrolyzer) |
+| 化工 | 钨碳化炉 `WCarbideFurnace` | 3×3 | 2 | [化工与冶金](Chemical-and-Metallurgy#钨碳化炉-wcarbidefurnace) |
+| 化工 | 钨钢混合炉 `WSteelMixingFurnace` | 5×5 | 2 | [化工与冶金](Chemical-and-Metallurgy#钨钢混合炉-wsteelmixingfurnace) |
+| 弹药/装罐 | 弹药加工厂 `BulletFactory` | 4×4 | 7 | [弹药加工与液体装罐](Blocks-Ammo-and-Filling) |
+| 弹药/装罐 | 液体装罐器 `liquidFillingMachine` | 3×3 | 2 | 同上 |
+| 弹药/装罐 | 液体排倒器 `liquidPourer` | 3×3 | 2 | 同上 |
+| 弹药/装罐 | 锅炉 `boiler` | 5×5 | 5 | 同上 |
+| 石油 | 一级常压蒸馏塔 | 5×5 | 2 | [石油化工](Petrochemicals) |
+| 石油 | 二级常压蒸馏塔 | 3×3 | 2 | 同上 |
+| 石油 | 减压蒸馏塔 | 5×5 | 2 | 同上 |
+| 石油 | 催化裂化塔 | 3×3 | 2 | 同上 |
+| 石油 | 加氢裂化塔 | 3×3 | 2 | 同上 |
+| 石油 | 催化重整塔 | 3×3 | 2 | 同上 |
+| 石油 | 芳烃联合装置 | 5×5 | 2 | 同上 |
+| 石油 | 焦化加氢塔 | 5×5 | 2 | 同上 |
+| 石油 | 蒸汽裂解塔 | 3×3 | 2 | 同上 |
+| 石油 | 管式反应器 | 3×3 | 2 | 同上 |
+
+石油的 10 台每台都有一条常电配方与一条高热配方，且全部 `stopUndervoltage = true`。
+
 ## 堆叠工厂（StackedMultiRecipeFactory）
 
 **操作**：
@@ -49,11 +85,14 @@
 | 液体装罐器（liquidFillingMachine） | 5 | 同上，5 层 |
 | 液体排倒器（liquidPourer） | 5 | 同上，5 层 |
 
+- `stackLimit` 的默认值是 8，但只有上面三台把 `stackable` 设为 true；其余 MRF 不参与堆叠。
+- 堆叠变体不出现在建造菜单中，但可以**中键吸取**复制：复制时会带上当前层数与各层配方配置
+
 这三台工厂的完整数值、全部配方与堆叠花费见 [弹药加工与液体装罐](Blocks-Ammo-and-Filling)
 
 相关设置项见下方[「三角设置页」](#三角设置页)。
 
-### 逻辑控制
+### 堆叠工厂的逻辑控制
 
 对于多层的工厂组，逻辑控制时参数应传入小数
 
@@ -84,7 +123,12 @@
 
 ## 配方研究节点
 
-部分配方需要研究解锁，可在该工厂科技树后找到对应研究节点进行研究，详细条目见[战役与科技树](Campaign-and-Tech-Tree)
+部分配方需要研究解锁（`requiresResearch = true`），会在该工厂的科技树节点下生成一个隐藏研究节点，节点名为 `<工厂名>-<配方序号>`，并可按 `unlockCondition` 追加额外解锁条件。
+
+- 目前有**弹药加工厂**的 4 条配方需要研究：第 3 条轨道钨芯弹（`BulletFactory-3`，额外要求先制造钨钢）、第 5 条大口径高爆弹、第 6 条大口径破甲弹、第 7 条大口径碎甲弹。
+- 研究完成前，该配方在工厂面板中不可选；研究后永久解锁。
+
+详细条目见 [战役与科技树](Campaign-and-Tech-Tree) 与 [弹药加工与液体装罐](Blocks-Ammo-and-Filling)。
 
 ## 三角设置页
 

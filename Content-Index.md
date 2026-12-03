@@ -20,13 +20,13 @@
 | 基础化工液体 | 15 | [基础化工液体](Liquids-Chemical) |
 | 石油馏分 | 14 | [石油馏分](Liquids-Petroleum) |
 
-## 方块（83 个 JSON + 若干 Java）
+## 方块（82 个 JSON + 若干 Java）
 
 | 分组              | 数量 | 页面 |
 |-----------------|---|---|
-| 化工 / 冶金 / 硅 / 氮 | 36 个 JSON 方块 | [化工与冶金](Chemical-and-Metallurgy) |
-| 石油炼制与石化         | 13 个 Java 方块 | [石油化工](Petrochemicals) |
-| 弹药加工与液体装罐（MRF们） | 3 + 锅炉 | [弹药加工与液体装罐](Blocks-Ammo-and-Filling) |
+| 化工 / 冶金 / 硅 / 氮 | 35 个 JSON 方块 + 3 台 Java MRF | [化工与冶金](Chemical-and-Metallurgy) |
+| 石油炼制与石化         | 13 个 Java 方块（10 台 MRF，按工序归类） | [石油化工](Petrochemicals) |
+| 弹药加工与液体装罐（MRF们） | 4 台（全模组 17 台 MRF 中的一组） | [弹药加工与液体装罐](Blocks-Ammo-and-Filling) |
 | 炮塔              | 4 种（2 JSON + 2 Java） | [弹药与炮塔](Ammo-and-Turrets) |
 | 电力              | 4 | [电力](Blocks-Power) |
 | 物流与热量           | 9 | [物流与热量](Blocks-Logistics-and-Heat) |
@@ -47,7 +47,7 @@
 
 详见 [单位](Units)。
 
-## 状态效果
+## 状态效果（3 JSON + 1 Java）
 
 | 状态 | 内部名 | 说明 |
 |---|---|---|
@@ -57,6 +57,14 @@
 | 强酸溶解 | `AcidAttack` | 伤害随持续时间从 3.2 涨到 24/帧，并降低移速与生命上限 |
 
 详见 [状态效果](Status-Effects)。
+
+## 天气（1）
+
+| 天气 | 内部名 | 说明 |
+|---|---|---|
+| 粒子风暴 | `sporestorm` | 白色粒子 + 噪声、光照 -0.15、附加「冻结」、持续 10 分钟 |
+
+详见 [天气](Weather)。
 
 ## 地形与装饰
 
