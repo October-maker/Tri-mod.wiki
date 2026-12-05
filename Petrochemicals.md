@@ -2,7 +2,7 @@
 
 石油线由 `TriOilFactory`（Java）实现，共 **13 个方块**，其中 **10 座塔/装置是多配方工厂（`MultiRecipeFactory`）**，其余 3 座为普通 `GenericCrafter`。全部方块带 `databaseTag = "Oil"`。
 
-多配方工厂的切换、自动匹配、进度条、堆叠与镜像机制见 [特殊机制](Special-Mechanics)；本页按工序归类设备与产线，给出各工序的输入/输出与配方速率
+多配方工厂的切换、自动匹配、进度条、堆叠与镜像机制见 [多配方工厂机制](Factory-Mechanics)；本页按工序归类设备与产线，给出各工序的输入/输出与配方速率
 
 ## 设备总表（按工序）
 
@@ -117,4 +117,4 @@
 | 乙烯 | 管式反应器（制聚乙烯） |
 | 石脑油 / VGO | 加氢裂化、催化重整的原料 |
 
-发电细节见 [电力](Blocks-Power)，液体清单见 [石油馏分](Liquids-Petroleum)。
+发电细节见 [电力生产](Power-Generation)，液体清单见 [石油馏分](Liquids-Petroleum)。

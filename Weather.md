@@ -30,4 +30,4 @@
 - **视觉**：白色小圆粒子在风矢量下斜向飘动，叠加噪声层；粒子尺寸与透明度在上下限之间随机。
 - **环境效果**：把光照压暗 0.15，并给范围内的单位附加原版「冻结」状态；`statusGround = true` 表示地面单位也会被附加。
 
-相关页面：[战役与科技树](Campaign-and-Tech-Tree) · [特殊模式](Special-Mode) · [状态效果](Status-Effects) · [内容索引](Content-Index)
+相关页面：[科技与剧情](Tech-and-Story) · [战役与区块](Campaign-and-Sectors) · [特殊模式](Special-Mode) · [状态效果](Status-Effects) · [全站索引](Content-Index)

@@ -2,7 +2,7 @@
 
 本页覆盖化工 / 冶金 / 硅 / 氮系的方块：`assets/content/blocks/factory` 与 `blocks/N` 下共 **35 个 JSON 方块**，另有 3 台由 Java 侧 `MultiRecipeFactory` 定义的方块（碱电解池、钨碳化炉、钨钢混合炉）。
 
-这些方块大多由 JSON 定义（以 `GenericCrafter` 类运行），需要多配方切换的方块由 Java 侧的 `MultiRecipeFactory` 实现，见 [特殊机制](Special-Mechanics)
+这些方块大多由 JSON 定义（以 `GenericCrafter` 类运行），需要多配方切换的方块由 Java 侧的 `MultiRecipeFactory` 实现，见 [多配方工厂机制](Factory-Mechanics)
 
 ## 钛工业线
 
@@ -113,7 +113,7 @@
 | 冷却塔 | 将冷蒸汽冷却成水，闭合蒸汽循环 |
 
 ```
-蒸汽闭环（锅炉 → 汽轮机 → 冷却塔 → 水）见 [电力](Blocks-Power)。
+蒸汽闭环（锅炉 → 汽轮机 → 冷却塔 → 水）见 [电力生产](Power-Generation)。
 ```
 
 ## 关键方块数值（Java MRF）
@@ -168,4 +168,4 @@
 
 两条“原版碳化物”配方是为了让原版碳化物产线也能接入模组的钨钢链，避免只能依赖模组 `WC` 物品。
 
-相关页面：[石油化工](Petrochemicals) · [特殊机制](Special-Mechanics) · [物品：金属与合金](Items-Metals-and-Alloys) · [内容索引](Content-Index)
+相关页面：[石油化工](Petrochemicals) · [多配方工厂机制](Factory-Mechanics) · [物品：金属与合金](Items-Metals-and-Alloys) · [全站索引](Content-Index)

@@ -1,48 +1,9 @@
-# 战役与科技树
+# 科技树
 
-## 七个区块
+模组方块的科技研究节点接在原版赛普罗科技树内，不是一个独立的科技树。
 
-| 区块 | 名称 | 简介 |
-|---|---|---|
-| `DeepCanyon` | 深邃峡谷 | 生物质合成区旁边巨大乌云下面的一片地区 |
-| `EndlessSnowfield` | 皑皑冰原 | 一片被冰雪覆盖的高原，盛产赤铁矿 |
-| `Hotspot-Beachhead` | 热点地区·滩头 | 一片海滩，可生产钛合金 |
-| `Hotspot-SaltwaterSpring` | 热点地区·盐碱喷口 | 一处喷口群，喷口附近存在硫磺 |
-| `Hotspot-Pearl` | 热点地区·热点明珠 | 火山喷发所带来的沃土长成的森林，富产石油 |
-| `SiliconValley` | 硅谷 | 顺着峡谷抵达的一片区域，富含高纯的石英砂 |
-| `HurricaneSaddle` | 飓风山鞍 | 一片山脉的鞍部，处于风口，存在镍矿 |
-
-```
-原版 生物质合成区 (biomassFacility)
-└─ 深邃峡谷 (DeepCanyon)             〔需先通关 原版 生物质合成区〕
-   └─ 硅谷 (SiliconValley)           〔需先研究 钛轧制机 TiRollingMill〕
-
-原版 绵延群山 (stainedMountains)
-└─ 皑皑冰原 (EndlessSnowfield)       〔需先通关 深邃峡谷〕
-   └─ 飓风山鞍 (HurricaneSaddle)
-
-原版 风吹群岛 (windsweptIslands)
-└─ 热点地区·滩头 (Hotspot-Beachhead)
-   └─ 热点地区·盐碱喷口 (Hotspot-SaltwaterSpring)
-      └─ 热点地区·热点明珠 (Hotspot-Pearl)   〔需先通关 硅谷〕
-```
-
-| 区块 | 内部名 | 星区编号 | 父节点 | 解锁条件 | 波次 | 难度 |
-|---|---|---|---|---|----|---|
-| 深邃峡谷 | `DeepCanyon` | 218 | 原版 生物质合成区 | 通关原版 生物质合成区 | 30 | 1 |
-| 硅谷 | `SiliconValley` | 125 | 深邃峡谷 | **研究** 钛轧制机（`TiRollingMill`） | 20 | 4 |
-| 皑皑冰原 | `EndlessSnowfield` | 227 | 原版 绵延群山 | 通关 深邃峡谷 | 46 | 2 |
-| 飓风山鞍 | `HurricaneSaddle` | 24 | 皑皑冰原 | 通关 皑皑冰原 | 30 | 2 |
-| 热点地区·滩头 | `Hotspot-Beachhead` | 101 | 原版 风吹群岛 | 通关原版 风吹群岛 | 50 | 3 |
-| 热点地区·盐碱喷口 | `Hotspot-SaltwaterSpring` | 40 | 热点地区·滩头 | 通关 热点地区·滩头 | 50 | 2 |
-| 热点地区·热点明珠 | `Hotspot-Pearl` | 100 | 热点地区·盐碱喷口 | 通关 **硅谷** | 基地 | 3 |
-
-## 科技树：
-
-模组方块的科技研究节点接在原版赛普罗科技树内，不是一个独立的科技树，对应关系如下图
-
-- **JSON 方块**在 `assets/content/blocks/**.json` 里用 `research` 字段声明父节点
-- **Java 方块**由 `SerTriTechTree` 在 `ContentInitEvent` 时手动 `addNode` 挂载
+- **JSON 方块**在 `assets/content/blocks/**.json` 里用 `research` 字段声明父节点；
+- **Java 方块**由 `SerTriTechTree` 在 `ContentInitEvent` 时手动 `addNode` 挂载。
 
 图中「原版 xxx」为原版方块（父节点），其余均为模组方块，括号内是内部内容名。
 
@@ -169,7 +130,7 @@
                └─（柴油发电机组另挂在原版 steam-generator 下）
 ```
 
-### 带额外解锁目标的节点
+## 带额外解锁目标的节点
 
 | 节点 | 额外条件 |
 |---|---|
@@ -183,10 +144,21 @@
 | 三角单位构筑器 | 通关区块**飓风山鞍** |
 | 弹药加工厂-3（轨道钨芯弹） | 需先**制造钨钢** |
 
-### 堆叠升级节点
+## 堆叠升级节点
+
 | 工厂 | 堆叠节点 | 研究花费 |
 |---|---|---|
 | 弹药加工厂 | 堆叠层数升级 3 | Al 120 + TiAlloy 150 |
 | 液体装罐器 | 堆叠层数升级 5 | Al 90 + TiAlloy 80 |
 | 液体排倒器 | 堆叠层数升级 5 | Al 90 + TiAlloy 80 |
 
+## 配方研究节点
+
+部分配方需要研究解锁（`requiresResearch = true`），会在该工厂的科技树节点下生成一个隐藏研究节点，节点名为 `<工厂名>-<配方序号>`，并可按 `unlockCondition` 追加额外解锁条件。
+
+- 目前有**弹药加工厂**的 4 条配方需要研究：第 3 条轨道钨芯弹（`BulletFactory-3`，额外要求先制造钨钢）、第 5 条大口径高爆弹、第 6 条大口径破甲弹、第 7 条大口径碎甲弹。
+- 研究完成前，该配方在工厂面板中不可选；研究后永久解锁。
+
+配方节点与堆叠节点的完整数值见 [弹药加工与液体装罐](Blocks-Ammo-and-Filling)。
+
+相关页面：[科技与剧情](Tech-and-Story) · [战役与区块](Campaign-and-Sectors) · [多配方工厂机制](Factory-Mechanics)

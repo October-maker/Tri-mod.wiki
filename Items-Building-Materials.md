@@ -389,4 +389,4 @@
 
 ---
 
-返回 [内容索引](Content-Index) · [中间产物](Items-Intermediates) · [金属与合金](Items-Metals-and-Alloys)
+返回 [全站索引](Content-Index) · [中间产物](Items-Intermediates) · [金属与合金](Items-Metals-and-Alloys)

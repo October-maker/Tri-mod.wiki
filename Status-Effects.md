@@ -1,6 +1,6 @@
 # 状态效果
 
-模组共 4 个状态效果：**3 个来自 JSON**（`assets/content/status/`），**1 个来自 Java**（`AcidAttack`，`GrowingDamageStatusEffect`）
+模组共 4 个状态效果：**3 个来自 JSON**（`assets/content/status/`），**1 个来自 Java**（`AcidAttack`，`GrowingDamageStatusEffect`）。
 
 | 状态 | 内部名 | 来源文件 | 关键数值 |
 |---|---|---|---|
@@ -11,13 +11,13 @@
 
 ## 铝热 `thermiteReaction`
 
-JSON 定义，`alwaysUnlocked: false`
+JSON 定义，`alwaysUnlocked: false`。
 
 - `damage: 6`——每帧 6 点伤害，属于**高持续伤害**类；
 - `speedMultiplier: 0.8`、`healthMultiplier: 0.9`：同时削移速与血上限；
-- `effectChance: 1`：必定生效
-- `effect`: 白色到橙红的短线粒子（`FFFFFF → FFAC80`）
-- 施加源：**铝热剂**弹药（`thermite`，由弹药加工厂生产）。铝热剂本身也是高爆炸性物品，机制见 [弹药与炮塔](Ammo-and-Turrets)。
+- `effectChance: 1`：必定生效；
+- `effect`：白色到橙红的短线粒子（`FFFFFF → FFAC80`）；
+- 施加源：**铝热剂**弹药（`thermite`，由弹药加工厂生产）。铝热剂本身也是高爆炸性物品，机制见 [弹药体系](Ammo)。
 
 ## 电磁麻痹 `EMIncapacitation`
 
@@ -25,10 +25,10 @@ JSON 定义，颜色 `00A6FF`（电蓝）。
 
 - `speedMultiplier: 0.1`：移速只剩 10%，几乎定身；
 - `reloadMultiplier: 0.25`：装填速度只剩 25%，等于把对方的炮塔按成慢动作；
-- `effectChance 1` ：必定生效
-- 施加源：**电磁脉冲弹**（`EMPB`）
+- `effectChance: 1`：必定生效；
+- 施加源：**电磁脉冲弹**（`EMPB`）。
 
-持续时间由弹药决定，具体见 [弹药与炮塔](Ammo-and-Turrets)。
+持续时间由弹药决定，具体见 [弹药体系](Ammo)。
 
 ## 酸蚀 `corrosion`
 
@@ -36,6 +36,7 @@ JSON 定义，是一个**通用腐蚀标记**：数值固定在这里，但可�
 
 - `damage: 4.5`/帧、`speedMultiplier: 0.95`、`healthMultiplier: 0.85`；
 - `opposites: ["wet", "freezing"]`：与「潮湿」「冻结」互斥；
+- `color: ffc455`（酸蚀黄）；
 - 施加源：**溶解塔**的酸液弹药，三种酸的持续时间不同：
 
 | 液体 | 施加状态 | `statusDuration` |
@@ -47,7 +48,7 @@ JSON 定义，是一个**通用腐蚀标记**：数值固定在这里，但可�
 
 ## 强酸溶解 `AcidAttack`
 
-Java 定义，类为 `triangle.black.GrowingDamageStatusEffect`——**每个单位单独记录当前伤害值**，从 `baseDamage` 线性涨到 `maxDamage`
+Java 定义，类为 `triangle.black.GrowingDamageStatusEffect`——**每个单位单独记录当前伤害值**，从 `baseDamage` 线性涨到 `maxDamage`。
 
 | 参数 | 值 | 含义 |
 |---|---|---|
@@ -60,13 +61,9 @@ Java 定义，类为 `triangle.black.GrowingDamageStatusEffect`——**每个单
 
 其他实现细节：
 
-- 伤害用 `damageContinuousPierce()` 结算——**无视护甲**，每个 tick 独立扣血（引擎内部再乘 `Time.delta`）。
-- 每个单位的成长进度独立保存；**首次施加**时重置为 `baseDamage`，仅延长持续时间不会打断已有的成长进度。
+- 伤害用 `damageContinuousPierce()` 结算——**无视护甲**，每个 tick 独立扣血（引擎内部再乘 `Time.delta`）；
+- 每个单位的成长进度独立保存；**首次施加**时重置为 `baseDamage`，仅延长持续时间不会打断已有的成长进度；
 - 统计页把每帧伤害 ×60 显示为每秒值：`192 ----10s---> 1440`。
-| `color` | `ffc455` | 酸蚀黄 |
-| `opposites` | `wet`, `freezing` | 互斥状态 |
-
-伤害走 `damageContinuousPierce`（无视护甲），机制与炮塔数值见 [弹药与炮塔](Ammo-and-Turrets)，相关液体见 [基础化工液体](Liquids-Chemical)。
 
 ## 互斥关系一览
 
@@ -75,4 +72,4 @@ Java 定义，类为 `triangle.black.GrowingDamageStatusEffect`——**每个单
 强酸溶解 ↔ 潮湿 / 冻结
 ```
 
-相关页面：[弹药与炮塔](Ammo-and-Turrets) · [特殊机制](Special-Mechanics) · [内容索引](Content-Index)
+相关页面：[炮台与墙体](Turrets-and-Walls) · [弹药体系](Ammo) · [基础化工液体](Liquids-Chemical)

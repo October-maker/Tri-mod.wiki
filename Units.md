@@ -77,4 +77,4 @@ AI 行为：AI 队伍使用 `BuilderAI`（自动建造/修复），玩家控制�
 
 ## 单位上限
 
-哨塔核心自带 `unitCapModifier: 10`，即放置一个哨塔核心会为队伍增加 10 点单位上限。核心数量本身受 `TriMoreCore` 限制，见 [战役与科技树](Campaign-and-Tech-Tree)。
+哨塔核心自带 `unitCapModifier: 10`，即放置一个哨塔核心会为队伍增加 10 点单位上限。核心数量本身受 `TriMoreCore` 限制，见 [核心](Blocks-Core)。

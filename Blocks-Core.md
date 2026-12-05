@@ -44,7 +44,7 @@
 ## 与其它页面的关系
 
 - 核心机「哨兵」的全部数值与两个武器见 [单位](Units)；
-- 核心在科技树中的位置与它下面挂的方块见 [战役与科技树](Campaign-and-Tech-Tree)；
-- 放置/拆除这类核心独有规则也记在 [特殊机制](Special-Mechanics) 的规则表里。
+- 核心在科技树中的位置与它下面挂的方块见 [科技树](Tech-Tree)；
+- 放置/拆除这类核心独有规则见本页「建造机制」一节。
 
-相关页面：[单位](Units) · [战役与科技树](Campaign-and-Tech-Tree) · [特殊机制](Special-Mechanics) · [内容索引](Content-Index)
+相关页面：[单位](Units) · [科技树](Tech-Tree) · [补给与支持](Supply-and-Support) · [全站索引](Content-Index)
